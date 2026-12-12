@@ -1,0 +1,114 @@
+# ── 新リスト（HongGuo Lite Plus 精選）──
+DOMAIN-KEYWORD,applog.fqnovel.com
+DOMAIN-KEYWORD,-misc.fqnovel.com
+
+### 広告 ###
+
+# ByteDance系アプリの広告配信・広告APIエンドポイント
+DOMAIN-SUFFIX,ad.toutiao.com
+DOMAIN-SUFFIX,dm.toutiao.com
+DOMAIN-SUFFIX,ad.zijieapi.com
+DOMAIN-SUFFIX,ads.zijieapi.com
+
+# 红果短剧・ByteDance系アプリの広告リクエスト専用ホスト
+DOMAIN-REGEX,^ads[0-9]+-normal\.zijieapi\.com$
+
+# 穿山甲（Pangle）広告SDKのAPIおよび静的リソース配信
+DOMAIN-KEYWORD,pangolin
+DOMAIN-SUFFIX,pglstatp-toutiao.com
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com
+
+# 红果短剧・番茄小说の広告動画素材専用CDN
+DOMAIN-KEYWORD,reading-ad
+
+# ByteDance画像CDN（byteimg.com）上の広告画像・署名付き広告素材
+DOMAIN-KEYWORD,-ad-sign.byteimg
+DOMAIN-KEYWORD,-ad.byteimg
+
+# 広告クリック時の遷移・トラッキング用
+DOMAIN-SUFFIX,dig.bdurl.net
+
+# 北京字跳网络技术有限公司（ByteDance子会社）のドメイン。リワード動画広告やポップアップ誘導SDK用
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn
+
+### ログ・監視・テレメトリ（ブロック比較的安全） ###
+
+# ByteDance系の稼働監視・エラー/行動ログ収集
+DOMAIN-SUFFIX,mon.snssdk.com
+DOMAIN-SUFFIX,log.snssdk.com
+DOMAIN-SUFFIX,mon.toutiaocloud.com
+DOMAIN-SUFFIX,mon.toutiaocloud.net
+DOMAIN,zlink.ugsdk.cn
+DOMAIN,i.snssdk.com
+DOMAIN,i-lq.snssdk.com
+DOMAIN,is.snssdk.com
+DOMAIN,is-lq.snssdk.com
+DOMAIN-KEYWORD,mon3-misc
+DOMAIN-KEYWORD,mon11-misc
+
+# ByteDance（BytePlus / DataTester等）の統計・行動ログ送信SDK
+DOMAIN-SUFFIX,toblog.ctobsnssdk.com
+
+# ByteDance系アプリの埋点・監視エンドポイント
+DOMAIN-SUFFIX,vcs.zijieapi.com
+
+DOMAIN-SUFFIX,tobsdk.com
+# toblog と同様にByteDanceのToB向けSDK関連ドメインとみられますが、現行の具体的な用途を示す一次資料は確認できませんでした。
+
+# ByteDanceの付加価値サービス（VAS）系。红果短剧の広告ブロック検証（HongGuo Lite）でも、ブロックするとコイン獲得タスク等に影響する可能性がある
+#DOMAIN-SUFFIX,vas.snssdk.com
+
+# ARエフェクト・フィルター等の素材配信用。红果短剧の広告とは直接の関係が薄く、抖音などを使う場合に影響します
+#DOMAIN-SUFFIX,effect.snssdk.com
+
+# 抖音ミニプログラムや端末側処理に関連し、広告ブロック用ホワイトリストに含まれることがあるドメインです。
+#DOMAIN-SUFFIX,pitaya.bytedance.com
+
+# 抖音（Douyin）のライブ配信（Webcast）用です。红果短剧の広告枠からライブ誘導が出るケースへの対策で入った可能性がありますが、抖音でライブ配信を見る場合は視聴できなくなります。
+#DOMAIN-SUFFIX,webcast.amemv.com
+#DOMAIN-KEYWORD,webcast5-open
+
+# ByteDanceのSDKおよびセキュリティ・監視系通信（mssdk.bytedance.com, mgsdk-sign 等）。アプリによっては認証やバージョン検証に影響する場合があります。
+#DOMAIN-KEYWORD,mgsdk
+#DOMAIN-KEYWORD,mssdk
+
+# ByteDanceのグロース・インセンティブ基盤（Polaris：リワード・プロモーション音声/広告配信）。※誤爆リスク大
+#DOMAIN-KEYWORD,polaris
+
+# ByteDance / TikTok系のバックグラウンド同期ホスト（bsync.snssdk.com, bsync-*.tiktokv.com 等）。※誤爆リスクあり
+#DOMAIN-KEYWORD,bsync
+
+# saveu はByteDance系ホスト（lf3-aweme-saveu.bytetos.com 等）で見られ、tnc0-ali はByteDance系のネットワーク設定（TNC）関連とみられますが、いずれも広告との直接の因果関係を示す一次資料は確認できませんでした。
+#DOMAIN-KEYWORD,saveu
+#DOMAIN-KEYWORD,tnc0-ali
+
+# 番茄小说（fanqienovel.com）のSSL/CDN構成上で ppio.cloud 等のPCDNと並んで登録されている配信ドメイン
+#DOMAIN-SUFFIX,sjxydc.com
+#DOMAIN-SUFFIX,zzcdnx.com
+
+# 北京空山信息技术有限公司の備案ドメイン。Bilibili等でも利用されている PCDNドメイン
+#DOMAIN-SUFFIX,qrstuvwxyzab.com
+
+# 抖音视界有限公司（ByteDance）が備案しているランダム文字列系ドメイン
+#DOMAIN-SUFFIX,wmzfylgdsz.com
+
+# 亿点云计算（珠海）有限公司が所有するCDNドメイン
+#DOMAIN-SUFFIX,ydycdn.cn
+
+# 贵州玖外璧科技有限公司が備案しているドメイン
+#DOMAIN-SUFFIX,wuchuyun.com
+
+# 騰訊（Tencent）の広告ネットワーク「広点通 / 優量匯」。
+#DOMAIN-SUFFIX,e.qq.com
+#DOMAIN-SUFFIX,gdt.qq.com
+
+# 騰訊のA/Bテスト基盤（/tab/get_experiments）。広告配信そのものではなく騰訊系アプリ全般の実験・機能設定用です。
+# DOMAIN-SUFFIX,data.ab.qq.com
+
+# 快手（Kuaishou）の広告ネットワーク「快手聯盟」。
+DOMAIN-SUFFIX,adkwai.com
+DOMAIN-SUFFIX,open.e.kuaishou.com
+
+# ByteDance以外の無関係なアプリ・Webサイトの通信も広く遮断される
+# DOMAIN-KEYWORD,applog
+# DOMAIN-KEYWORD,abtest
