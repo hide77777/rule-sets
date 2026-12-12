@@ -87,7 +87,7 @@ DOMAIN-SUFFIX,tobsdk.com
 #DOMAIN-SUFFIX,zzcdnx.com
 
 # 北京空山信息技术有限公司の備案ドメイン。Bilibili等でも利用されている PCDNドメイン
-#DOMAIN-SUFFIX,qrstuvwxyzab.com
+DOMAIN-SUFFIX,qrstuvwxyzab.com
 
 # 抖音视界有限公司（ByteDance）が備案しているランダム文字列系ドメイン
 #DOMAIN-SUFFIX,wmzfylgdsz.com
