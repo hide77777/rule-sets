@@ -62,6 +62,10 @@ DOMAIN-SUFFIX,open.e.kuaishou.com
 # 北京空山信息技术有限公司の備案ドメイン。Bilibili等でも利用されている PCDNドメイン
 DOMAIN-SUFFIX,qrstuvwxyzab.com
 
+# 抖音（Douyin）のライブ配信（Webcast）用です。红果短剧の広告枠からライブ誘導が出るケースへの対策で入った可能性がありますが、抖音でライブ配信を見る場合は視聴できなくなります。
+DOMAIN-SUFFIX,webcast.amemv.com
+DOMAIN-KEYWORD,webcast5-open
+
 # ByteDanceの付加価値サービス（VAS）系。红果短剧の広告ブロック検証（HongGuo Lite）でも、ブロックするとコイン獲得タスク等に影響する可能性がある
 #DOMAIN-SUFFIX,vas.snssdk.com
 
@@ -70,10 +74,6 @@ DOMAIN-SUFFIX,qrstuvwxyzab.com
 
 # 抖音ミニプログラムや端末側処理に関連し、広告ブロック用ホワイトリストに含まれることがあるドメインです。
 #DOMAIN-SUFFIX,pitaya.bytedance.com
-
-# 抖音（Douyin）のライブ配信（Webcast）用です。红果短剧の広告枠からライブ誘導が出るケースへの対策で入った可能性がありますが、抖音でライブ配信を見る場合は視聴できなくなります。
-#DOMAIN-SUFFIX,webcast.amemv.com
-#DOMAIN-KEYWORD,webcast5-open
 
 # ByteDanceのSDKおよびセキュリティ・監視系通信（mssdk.bytedance.com, mgsdk-sign 等）。アプリによっては認証やバージョン検証に影響する場合があります。
 #DOMAIN-KEYWORD,mgsdk
@@ -107,8 +107,8 @@ DOMAIN-SUFFIX,qrstuvwxyzab.com
 #DOMAIN-SUFFIX,gdt.qq.com
 
 # 騰訊のA/Bテスト基盤（/tab/get_experiments）。広告配信そのものではなく騰訊系アプリ全般の実験・機能設定用です。
-# DOMAIN-SUFFIX,data.ab.qq.com
+#DOMAIN-SUFFIX,data.ab.qq.com
 
 # ByteDance以外の無関係なアプリ・Webサイトの通信も広く遮断される
-# DOMAIN-KEYWORD,applog
-# DOMAIN-KEYWORD,abtest
+#DOMAIN-KEYWORD,applog
+#DOMAIN-KEYWORD,abtest
