@@ -52,8 +52,15 @@ DOMAIN-SUFFIX,toblog.ctobsnssdk.com
 # ByteDance系アプリの埋点・監視エンドポイント
 DOMAIN-SUFFIX,vcs.zijieapi.com
 
-DOMAIN-SUFFIX,tobsdk.com
 # toblog と同様にByteDanceのToB向けSDK関連ドメインとみられますが、現行の具体的な用途を示す一次資料は確認できませんでした。
+DOMAIN-SUFFIX,tobsdk.com
+
+# 快手（Kuaishou）の広告ネットワーク「快手聯盟」。
+DOMAIN-SUFFIX,adkwai.com
+DOMAIN-SUFFIX,open.e.kuaishou.com
+
+# 北京空山信息技术有限公司の備案ドメイン。Bilibili等でも利用されている PCDNドメイン
+DOMAIN-SUFFIX,qrstuvwxyzab.com
 
 # ByteDanceの付加価値サービス（VAS）系。红果短剧の広告ブロック検証（HongGuo Lite）でも、ブロックするとコイン獲得タスク等に影響する可能性がある
 #DOMAIN-SUFFIX,vas.snssdk.com
@@ -86,9 +93,6 @@ DOMAIN-SUFFIX,tobsdk.com
 #DOMAIN-SUFFIX,sjxydc.com
 #DOMAIN-SUFFIX,zzcdnx.com
 
-# 北京空山信息技术有限公司の備案ドメイン。Bilibili等でも利用されている PCDNドメイン
-DOMAIN-SUFFIX,qrstuvwxyzab.com
-
 # 抖音视界有限公司（ByteDance）が備案しているランダム文字列系ドメイン
 #DOMAIN-SUFFIX,wmzfylgdsz.com
 
@@ -104,10 +108,6 @@ DOMAIN-SUFFIX,qrstuvwxyzab.com
 
 # 騰訊のA/Bテスト基盤（/tab/get_experiments）。広告配信そのものではなく騰訊系アプリ全般の実験・機能設定用です。
 # DOMAIN-SUFFIX,data.ab.qq.com
-
-# 快手（Kuaishou）の広告ネットワーク「快手聯盟」。
-DOMAIN-SUFFIX,adkwai.com
-DOMAIN-SUFFIX,open.e.kuaishou.com
 
 # ByteDance以外の無関係なアプリ・Webサイトの通信も広く遮断される
 # DOMAIN-KEYWORD,applog
