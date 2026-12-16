@@ -14,13 +14,17 @@ jobs:
   build-mrs:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Checkout main branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -rf repo
+          git clone --depth=1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+          cd repo
 
       - name: Download latest mihomo (linux-amd64)
         run: |
+          cd repo
           API_URL="https://api.github.com/repos/MetaCubeX/mihomo/releases/latest"
           DOWNLOAD_URL=$(curl -sL "$API_URL" | jq -r '.assets[] | select(.name | test("mihomo-linux-amd64-v3-.*\\.gz$")) | .browser_download_url' | head -n 1)
           if [ -z "$DOWNLOAD_URL" ]; then
@@ -32,6 +36,7 @@ jobs:
 
       - name: Download direct.txt and convert to direct.mrs
         run: |
+          cd repo
           curl -fsSL "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt" -o direct.yaml
           printf "  - '+.nvidia.com'\n" >> direct.yaml
           ./mihomo convert-ruleset domain yaml direct.yaml direct.mrs
@@ -39,6 +44,7 @@ jobs:
 
       - name: Commit and push if direct.mrs changed
         run: |
+          cd repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add direct.mrs
@@ -46,5 +52,5 @@ jobs:
             echo "No changes in direct.mrs"
           else
             git commit -m "chore: update direct.mrs ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git push origin HEAD:main
+            git push origin main
           fi
