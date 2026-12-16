@@ -1,0 +1,14 @@
+[Rule]
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,dm.toutiao.com,REJECT
+DOMAIN-SUFFIX,ad.zijieapi.com,REJECT
+DOMAIN-SUFFIX,ads.zijieapi.com,REJECT
+DOMAIN-KEYWORD,ads3-normal,REJECT
+DOMAIN-KEYWORD,ads5-normal,REJECT
+DOMAIN-KEYWORD,pangolin,REJECT
+DOMAIN-KEYWORD,pglstatp,REJECT
+DOMAIN-KEYWORD,reading-ad,REJECT
+DOMAIN-KEYWORD,-ad-sign.byteimg,REJECT
+DOMAIN-KEYWORD,-ad.byteimg,REJECT
+DOMAIN-SUFFIX,dig.bdurl.net,REJECT
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn,REJECT
