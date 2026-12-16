@@ -1,4 +1,4 @@
-name: Convert Loyalsoldier direct.txt to direct.mrs
+name: Convert rulesets to .mrs
 
 on:
   schedule:
@@ -20,7 +20,6 @@ jobs:
         run: |
           rm -rf repo
           git clone --depth=1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
-          cd repo
 
       - name: Download latest mihomo (linux-amd64)
         run: |
@@ -34,23 +33,34 @@ jobs:
           gunzip -f mihomo.gz
           chmod +x mihomo
 
-      - name: Download direct.txt and convert to direct.mrs
+      - name: Convert direct.txt to direct.mrs
         run: |
           cd repo
           curl -fsSL "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt" -o direct.yaml
           printf "  - '+.nvidia.com'\n" >> direct.yaml
           ./mihomo convert-ruleset domain yaml direct.yaml direct.mrs
-          rm -f direct.yaml mihomo
+          rm -f direct.yaml
 
-      - name: Commit and push if direct.mrs changed
+      - name: Convert Clash/Hongguo_AD.list to Clash/Hongguo_AD.mrs
+        run: |
+          cd repo
+          if [ -f "Clash/Hongguo_AD.list" ]; then
+            ./mihomo convert-ruleset domain text "Clash/Hongguo_AD.list" "Clash/Hongguo_AD.mrs"
+          else
+            echo "Clash/Hongguo_AD.list not found in checked out repo"
+            exit 1
+          fi
+          rm -f mihomo
+
+      - name: Commit and push if .mrs files changed
         run: |
           cd repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add direct.mrs
+          git add direct.mrs Clash/Hongguo_AD.mrs
           if git diff --staged --quiet; then
-            echo "No changes in direct.mrs"
+            echo "No changes in .mrs files"
           else
-            git commit -m "chore: update direct.mrs ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git commit -m "chore: update .mrs rulesets ($(date -u +'%Y-%m-%d %H:%M UTC'))"
             git push origin main
           fi
