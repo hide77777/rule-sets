@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Download latest mihomo (linux-amd64)
         run: |
@@ -44,5 +46,5 @@ jobs:
             echo "No changes in direct.mrs"
           else
             git commit -m "chore: update direct.mrs ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git push
+            git push origin HEAD:main
           fi
