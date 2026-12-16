@@ -33,12 +33,13 @@ jobs:
           gunzip -f mihomo.gz
           chmod +x mihomo
 
-      - name: Convert direct.txt to direct.mrs
+      - name: Convert direct.txt to Clash/direct.mrs
         run: |
           cd repo
+          mkdir -p Clash
           curl -fsSL "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt" -o direct.yaml
           printf "  - '+.nvidia.com'\n" >> direct.yaml
-          ./mihomo convert-ruleset domain yaml direct.yaml direct.mrs
+          ./mihomo convert-ruleset domain yaml direct.yaml Clash/direct.mrs
           rm -f direct.yaml
 
       - name: Convert Clash/Hongguo_AD.list to Clash/Hongguo_AD.mrs
@@ -57,7 +58,7 @@ jobs:
           cd repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add direct.mrs Clash/Hongguo_AD.mrs
+          git add Clash/direct.mrs Clash/Hongguo_AD.mrs
           if git diff --staged --quiet; then
             echo "No changes in .mrs files"
           else
