@@ -1,17 +1,11 @@
-DOMAIN-SUFFIX,ad.toutiao.com
-DOMAIN-SUFFIX,dm.toutiao.com
-DOMAIN-SUFFIX,ad.zijieapi.com
-DOMAIN-SUFFIX,ads.zijieapi.com
-DOMAIN-KEYWORD,ads3-normal
-DOMAIN-KEYWORD,ads5-normal
-DOMAIN-KEYWORD,pangolin
-DOMAIN-KEYWORD,pglstatp
-DOMAIN-KEYWORD,reading-ad
-DOMAIN-KEYWORD,-ad-sign.byteimg
-DOMAIN-KEYWORD,-ad.byteimg
-DOMAIN-SUFFIX,dig.bdurl.net
-DOMAIN-SUFFIX,praisewindow.ugsdk.cn
++.ad.toutiao.com
++.dm.toutiao.com
++.ad.zijieapi.com
++.ads.zijieapi.com
++.dig.bdurl.net
++.praisewindow.ugsdk.cn
++.ecombdapi.com
++.ecombdimg.com
 
-#for iPad
-DOMAIN-SUFFIX,ecombdapi.com
-DOMAIN-SUFFIX,ecombdimg.com
+# DOMAIN-KEYWORD,reading-ad
+# DOMAIN-KEYWORD,-ad.byteimg
