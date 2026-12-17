@@ -1,12 +1,12 @@
-+.ads.zijieapi.com
-+.praisewindow.ugsdk.cn
-+.ecombdapi.com
-+.ecombdimg.com
-+.douyinvod.com
-+.idouyinvod.com
-+.chengzijianzhan.com
-v6-reading-ad.qznovelvod.com
-+.bytegecko.com
+DOMAIN-SUFFIX,ads.zijieapi.com
+DOMAIN-SUFFIX,praisewindow.ugsdk.cn
+DOMAIN-SUFFIX,ecombdapi.com
+DOMAIN-SUFFIX,ecombdimg.com
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,idouyinvod.com
+DOMAIN-SUFFIX,chengzijianzhan.com
+DOMAIN-SUFFIX,bytegecko.com
+DOMAIN-KEYWORD,reading-ad
 
 # DOMAIN-KEYWORD,reading-ad
 # DOMAIN-KEYWORD,-ad.byteimg
