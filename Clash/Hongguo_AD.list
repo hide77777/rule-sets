@@ -11,3 +11,7 @@ DOMAIN-KEYWORD,-ad-sign.byteimg
 DOMAIN-KEYWORD,-ad.byteimg
 DOMAIN-SUFFIX,dig.bdurl.net
 DOMAIN-SUFFIX,praisewindow.ugsdk.cn
+
+#for iPad
+DOMAIN-SUFFIX,ecombdapi.com
+DOMAIN-SUFFIX,ecombdimg.com
