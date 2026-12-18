@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-mrs
+  cancel-in-progress: false
+
 jobs:
   build-mrs:
     runs-on: ubuntu-latest
@@ -43,4 +47,5 @@ jobs:
           git add Clash/direct.mrs
           git diff --staged --quiet && exit 0
           git commit -m "chore: update .mrs rulesets ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-          git push
+          git pull --rebase origin main
+          git push origin main
