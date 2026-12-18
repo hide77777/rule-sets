@@ -21,23 +21,38 @@ jobs:
           GIT_DEFAULT_HASH: sha256
 
       - name: Download mihomo and convert rulesets
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p Clash
 
-          # mihomo 最新版を取得（v3優先、なければ他のv系）し /tmp へ直接展開
-          URL=$(curl -fsSL https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+          # mihomo 最新版を取得（GitHub API 認証付き・v3優先）し /tmp へ直接展開
+          URL=$(curl -fsSL --retry 3 --retry-delay 2 \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
             | jq -r '([.assets[] | select(.name | test("mihomo-linux-amd64-v3-.*\\.gz$"))]
                    + [.assets[] | select(.name | test("mihomo-linux-amd64-v[0-9].*\\.gz$"))])[0].browser_download_url')
-          curl -fsSL "$URL" | gunzip > /tmp/mihomo
+
+          if [ -z "$URL" ] || [ "$URL" = "null" ]; then
+            echo "Failed to resolve mihomo download URL"
+            exit 1
+          fi
+
+          curl -fsSL --retry 3 --retry-delay 2 "$URL" | gunzip > /tmp/mihomo
           chmod +x /tmp/mihomo
 
           # direct.txt + Clash/Direct.list -> Clash/direct.mrs
-          curl -fsSL https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt -o /tmp/direct.yaml
+          curl -fsSL --retry 3 --retry-delay 2 \
+            https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt \
+            -o /tmp/direct.yaml
+
           if [ -f Clash/Direct.list ]; then
             awk 'BEGIN{print ""} {gsub(/\r|^[ \t]+|[ \t]+$/,"")} $0 != "" && $0 !~ /^#/ {printf "  - '\''%s'\''\n", $0}' \
               Clash/Direct.list >> /tmp/direct.yaml
           fi
+
           /tmp/mihomo convert-ruleset domain yaml /tmp/direct.yaml Clash/direct.mrs
 
       - name: Commit and push if changed
@@ -47,5 +62,5 @@ jobs:
           git add Clash/direct.mrs
           git diff --staged --quiet && exit 0
           git commit -m "chore: update .mrs rulesets ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push origin main
