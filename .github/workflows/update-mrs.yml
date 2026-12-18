@@ -2,9 +2,7 @@ name: Convert rulesets to .mrs
 
 on:
   schedule:
-    # 毎日 UTC 01:00（日本時間 10:00 / 中国時間 09:00）に自動実行
-    - cron: '0 1 * * *'
-  # 手動で今すぐ実行するためのボタンを有効化
+    - cron: '0 1 * * *' # UTC 01:00 (JST 10:00 / CST 09:00)
   workflow_dispatch:
 
 permissions:
@@ -14,54 +12,37 @@ jobs:
   build-mrs:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          rm -rf repo
-          git clone --depth=1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+      - uses: actions/checkout@v4
 
-      - name: Download latest mihomo (linux-amd64)
+      - name: Download mihomo and convert rulesets
         run: |
-          cd repo
-          API_URL="https://api.github.com/repos/MetaCubeX/mihomo/releases/latest"
-          DOWNLOAD_URL=$(curl -sL "$API_URL" | jq -r '.assets[] | select(.name | test("mihomo-linux-amd64-v3-.*\\.gz$")) | .browser_download_url' | head -n 1)
-          if [ -z "$DOWNLOAD_URL" ]; then
-            DOWNLOAD_URL=$(curl -sL "$API_URL" | jq -r '.assets[] | select(.name | test("mihomo-linux-amd64-v[0-9].*\\.gz$")) | .browser_download_url' | head -n 1)
-          fi
-          curl -sL "$DOWNLOAD_URL" -o mihomo.gz
-          gunzip -f mihomo.gz
-          chmod +x mihomo
-
-      - name: Convert direct.txt to Clash/direct.mrs
-        run: |
-          cd repo
+          set -euo pipefail
           mkdir -p Clash
-          curl -fsSL "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt" -o direct.yaml
-          printf "  - '+.nvidia.com'\n" >> direct.yaml
-          ./mihomo convert-ruleset domain yaml direct.yaml Clash/direct.mrs
-          rm -f direct.yaml
 
-      - name: Convert Clash/Hongguo_AD.list to Clash/Hongguo_AD.mrs
-        run: |
-          cd repo
-          if [ -f "Clash/Hongguo_AD.list" ]; then
-            ./mihomo convert-ruleset domain text "Clash/Hongguo_AD.list" "Clash/Hongguo_AD.mrs"
-          else
-            echo "Clash/Hongguo_AD.list not found in checked out repo"
-            exit 1
+          # mihomo 最新版を取得（v3優先、なければ他のv系）し /tmp へ直接展開
+          URL=$(curl -fsSL https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+            | jq -r '([.assets[] | select(.name | test("mihomo-linux-amd64-v3-.*\\.gz$"))]
+                   + [.assets[] | select(.name | test("mihomo-linux-amd64-v[0-9].*\\.gz$"))])[0].browser_download_url')
+          curl -fsSL "$URL" | gunzip > /tmp/mihomo
+          chmod +x /tmp/mihomo
+
+          # direct.txt + Clash/Direct.list -> Clash/direct.mrs
+          curl -fsSL https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt -o /tmp/direct.yaml
+          if [ -f Clash/Direct.list ]; then
+            awk 'BEGIN{print ""} {gsub(/\r|^[ \t]+|[ \t]+$/,"")} $0 != "" && $0 !~ /^#/ {printf "  - '\''%s'\''\n", $0}' \
+              Clash/Direct.list >> /tmp/direct.yaml
           fi
-          rm -f mihomo
+          /tmp/mihomo convert-ruleset domain yaml /tmp/direct.yaml Clash/direct.mrs
 
-      - name: Commit and push if .mrs files changed
+          # Clash/Hongguo_AD.list -> Clash/Hongguo_AD.mrs
+          [ -f Clash/Hongguo_AD.list ] || { echo "Clash/Hongguo_AD.list not found"; exit 1; }
+          /tmp/mihomo convert-ruleset domain text Clash/Hongguo_AD.list Clash/Hongguo_AD.mrs
+
+      - name: Commit and push if changed
         run: |
-          cd repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Clash/direct.mrs Clash/Hongguo_AD.mrs
-          if git diff --staged --quiet; then
-            echo "No changes in .mrs files"
-          else
-            git commit -m "chore: update .mrs rulesets ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-            git push origin main
-          fi
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: update .mrs rulesets ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push
