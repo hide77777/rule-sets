@@ -1,10 +1,10 @@
 DOMAIN-SUFFIX,ads.zijieapi.com
 DOMAIN-SUFFIX,praisewindow.ugsdk.cn
-DOMAIN-SUFFIX,douyinvod.com
-DOMAIN-SUFFIX,idouyinvod.com
 DOMAIN-SUFFIX,chengzijianzhan.com
 DOMAIN-KEYWORD,reading-ad
 DOMAIN-KEYWORD,-ad.byteimg
-
 DOMAIN-SUFFIX,qrstuvwxyzab.com
 DOMAIN-SUFFIX,jspcdn.cn
+
+#DOMAIN-SUFFIX,douyinvod.com
+#DOMAIN-SUFFIX,idouyinvod.com
