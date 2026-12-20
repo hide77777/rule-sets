@@ -1,13 +1,7 @@
-DOMAIN-SUFFIX,ad.toutiao.com
-DOMAIN-SUFFIX,dm.toutiao.com
-DOMAIN-SUFFIX,ad.zijieapi.com
 DOMAIN-SUFFIX,ads.zijieapi.com
-DOMAIN-SUFFIX,dig.bdurl.net
 DOMAIN-SUFFIX,praisewindow.ugsdk.cn
-DOMAIN-KEYWORD,ads3-normal
-DOMAIN-KEYWORD,ads5-normal
-DOMAIN-KEYWORD,pangolin
-DOMAIN-KEYWORD,pglstatp
+DOMAIN-SUFFIX,douyinvod.com
+DOMAIN-SUFFIX,idouyinvod.com
+DOMAIN-SUFFIX,chengzijianzhan.com
 DOMAIN-KEYWORD,reading-ad
-DOMAIN-KEYWORD,-ad-sign.byteimg
 DOMAIN-KEYWORD,-ad.byteimg
