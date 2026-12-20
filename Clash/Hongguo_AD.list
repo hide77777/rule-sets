@@ -8,11 +8,7 @@ DOMAIN-SUFFIX,ecombdapi.net
 DOMAIN-KEYWORD,reading-ad
 DOMAIN-KEYWORD,-ad.byteimg
 
-DOMAIN-KEYWORD,mgsdk-sign.byteimg
-DOMAIN,vas.snssdk.com
-DOMAIN,log5-applog-lf.fqnovel.com
-DOMAIN,mon11-misc-lf.fqnovel.com
-DOMAIN,abtest3-misc-lf.zijieapi.com
-DOMAIN,mssdk3-normal-lf.zijieapi.com
-DOMAIN,pitaya.bytedance.com
-DOMAIN,tnc0-alisc1.zijieapi.com
+DOMAIN-SUFFIX,qrstuvwxyzab.com
+DOMAIN,log3-applog-lf.fqnovel.com
+DOMAIN,mon.toutiaocloud.com
+DOMAIN,tnc0-aliec2.zijieapi.com
