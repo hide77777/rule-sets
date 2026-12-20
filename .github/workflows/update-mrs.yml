@@ -44,15 +44,10 @@ jobs:
           curl -fsSL --retry 3 --retry-delay 2 "$URL" | gunzip > /tmp/mihomo
           chmod +x /tmp/mihomo
 
-          # direct.txt + Clash/Direct.list -> Clash/direct.mrs
+          # direct.txt -> Clash/direct.mrs
           curl -fsSL --retry 3 --retry-delay 2 \
             https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/direct.txt \
             -o /tmp/direct.yaml
-
-          if [ -f Clash/Direct.list ]; then
-            awk 'BEGIN{print ""} {gsub(/\r|^[ \t]+|[ \t]+$/,"")} $0 != "" && $0 !~ /^#/ {printf "  - '\''%s'\''\n", $0}' \
-              Clash/Direct.list >> /tmp/direct.yaml
-          fi
 
           /tmp/mihomo convert-ruleset domain yaml /tmp/direct.yaml Clash/direct.mrs
 
