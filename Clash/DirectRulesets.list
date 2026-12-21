@@ -11,9 +11,6 @@ DST-PORT,25401
 DOMAIN-KEYWORD,announce
 DOMAIN-KEYWORD,tracker
 DOMAIN-KEYWORD,torrent
-# 代表的な DHT / BitTorrent ドメイン
-DOMAIN-SUFFIX,libtorrent.org
-DOMAIN-SUFFIX,bittorrent.com
 
 # ==========================================
 # SSL/TLS 証明書確認 (OCSP / CRL)
