@@ -1,5 +1,142 @@
+# ==========================================
+# 日本のドメイン全般（一括指定）
+# ==========================================
+DOMAIN-SUFFIX,jp
+
+# ==========================================
+# SNS・掲示板・ブログ・まとめ
+# ==========================================
 DOMAIN-SUFFIX,note.com
 DOMAIN-SUFFIX,st-note.com
-DOMAIN-SUFFIX,yahoo.co.jp
+DOMAIN-SUFFIX,pixiv.net
+DOMAIN-SUFFIX,pximg.net
+DOMAIN-SUFFIX,pixivision.net
+DOMAIN-SUFFIX,qiita.com
+DOMAIN-SUFFIX,zenn.dev
+DOMAIN-SUFFIX,5ch.net
+DOMAIN-SUFFIX,2ch.sc
+DOMAIN-SUFFIX,togetter.com
+DOMAIN-SUFFIX,twilog.org
+DOMAIN-SUFFIX,posfie.com
+DOMAIN-SUFFIX,fc2.com
+DOMAIN-SUFFIX,livedoor.com
+DOMAIN-SUFFIX,livedoor.biz
+DOMAIN-SUFFIX,hatena.com
+DOMAIN-SUFFIX,hatenablog.com
+DOMAIN-SUFFIX,hatenadiary.com
+DOMAIN-SUFFIX,hatenablog-parts.com
+DOMAIN-SUFFIX,st-hatena.com
+DOMAIN-SUFFIX,ameblo.com
+DOMAIN-SUFFIX,line.me
+DOMAIN-SUFFIX,line-scdn.net
+DOMAIN-SUFFIX,bakusai.com
+DOMAIN-SUFFIX,girlschannel.net
+DOMAIN-SUFFIX,cookpad.com
+DOMAIN-SUFFIX,cpcdn.com
+DOMAIN-SUFFIX,kurashiru.com
+
+# ==========================================
+# 漫画・電子書籍・同人・クリエイティブ
+# ==========================================
+DOMAIN-SUFFIX,booth.pm
+DOMAIN-SUFFIX,fanbox.cc
+DOMAIN-SUFFIX,dlsite.com
+DOMAIN-SUFFIX,melonbooks.com
+DOMAIN-SUFFIX,toranoana.com
+DOMAIN-SUFFIX,komiflo.com
+DOMAIN-SUFFIX,comic-walker.com
+DOMAIN-SUFFIX,shonenjumpplus.com
+DOMAIN-SUFFIX,piccoma.com
+DOMAIN-SUFFIX,linemanga.com
+DOMAIN-SUFFIX,animatetimes.com
+DOMAIN-SUFFIX,myanimelist.net
+
+# ==========================================
+# 動画配信・ライブ・音楽・エンタメ
+# ==========================================
+DOMAIN-SUFFIX,abema.tv
+DOMAIN-SUFFIX,dmm.com
+DOMAIN-SUFFIX,showroom-live.com
+DOMAIN-SUFFIX,twitcasting.tv
+DOMAIN-SUFFIX,mildom.com
+DOMAIN-SUFFIX,openrec.tv
+DOMAIN-SUFFIX,mirrativ.com
+DOMAIN-SUFFIX,17.live
+DOMAIN-SUFFIX,pococha.com
+DOMAIN-SUFFIX,spooncast.net
+DOMAIN-SUFFIX,l-tike.com
+DOMAIN-SUFFIX,eplus.com
+DOMAIN-SUFFIX,uta-net.com
+DOMAIN-SUFFIX,utaten.com
+DOMAIN-SUFFIX,j-lyric.net
+DOMAIN-SUFFIX,billboard-japan.com
+
+# ==========================================
+# EC・グルメ・予約・生活・旅行
+# ==========================================
+DOMAIN-SUFFIX,mercari.com
+DOMAIN-SUFFIX,mercdn.net
+DOMAIN-SUFFIX,rakuten.com
+DOMAIN-SUFFIX,amiami.com
+DOMAIN-SUFFIX,uniqlo.com
+DOMAIN-SUFFIX,muji.com
+DOMAIN-SUFFIX,yodobashi.com
+DOMAIN-SUFFIX,biccamera.com
+DOMAIN-SUFFIX,tabelog.com
+DOMAIN-SUFFIX,gurunavi.com
+DOMAIN-SUFFIX,hotpepper.net
+DOMAIN-SUFFIX,retty.me
+DOMAIN-SUFFIX,ikyu.com
+DOMAIN-SUFFIX,jalan.net
+DOMAIN-SUFFIX,jalan.com
+DOMAIN-SUFFIX,his-j.com
+DOMAIN-SUFFIX,ekispert.net
+
+# ==========================================
+# ニュース・IT・ゲームメディア
+# ==========================================
+DOMAIN-SUFFIX,nikkei.com
+DOMAIN-SUFFIX,asahi.com
+DOMAIN-SUFFIX,mainichi.com
+DOMAIN-SUFFIX,yomiuri.com
+DOMAIN-SUFFIX,sankei.com
+DOMAIN-SUFFIX,nikkansports.com
+DOMAIN-SUFFIX,sanspo.com
+DOMAIN-SUFFIX,hochi.news
+DOMAIN-SUFFIX,natalie.mu
+DOMAIN-SUFFIX,toyokeizai.net
+DOMAIN-SUFFIX,gigazine.net
+DOMAIN-SUFFIX,rocketnews24.com
+DOMAIN-SUFFIX,soranews24.com
+DOMAIN-SUFFIX,famitsu.com
+DOMAIN-SUFFIX,4gamer.net
+DOMAIN-SUFFIX,dengekionline.com
+
+# ==========================================
+# ゲームメーカー・ビジネス・開発
+# ==========================================
+DOMAIN-SUFFIX,square-enix.com
+DOMAIN-SUFFIX,cygames.com
+DOMAIN-SUFFIX,konami.net
+DOMAIN-SUFFIX,konami.com
+DOMAIN-SUFFIX,bandainamcoent.com
+DOMAIN-SUFFIX,capcom.com
+DOMAIN-SUFFIX,sega.com
+DOMAIN-SUFFIX,koeitecmo.com
+DOMAIN-SUFFIX,snk-corp.com
+DOMAIN-SUFFIX,atlus.com
+DOMAIN-SUFFIX,pokemon.com
+DOMAIN-SUFFIX,chatwork.com
+DOMAIN-SUFFIX,cybozu.com
+DOMAIN-SUFFIX,kintone.com
+DOMAIN-SUFFIX,backlog.com
+DOMAIN-SUFFIX,cacoo.com
+DOMAIN-SUFFIX,wantedly.com
+DOMAIN-SUFFIX,connpass.com
+DOMAIN-SUFFIX,teratail.com
+
+# ==========================================
+# カスタム
+# ==========================================
 DOMAIN-KEYWORD,gunosy
 DOMAIN-KEYWORD,kakaku
