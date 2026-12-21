@@ -9,7 +9,7 @@ DOMAIN-SUFFIX,dy-dlam-2.xyz
 DOMAIN-SUFFIX,yyds2-doraemon.site
 
 # ==========================================
-# ツール・開発・ライセンス関連
+# ツール・翻訳・開発・サイト
 # ==========================================
 DOMAIN-SUFFIX,raycast.com
 DOMAIN-KEYWORD,rutracker
@@ -24,12 +24,13 @@ DOMAIN-SUFFIX,ipinfo.io
 DOMAIN-SUFFIX,ipapi.co
 
 # ==========================================
-# CDN・フォント・認証・静的アセット
+# CDN・認証・セキュリティ・プライバシー
 # ==========================================
 DOMAIN-SUFFIX,unpkg.com
 DOMAIN-SUFFIX,jsdelivr.net
-DOMAIN-SUFFIX,cdnjs.cloudflare.com
 DOMAIN-SUFFIX,challenges.cloudflare.com
+DOMAIN-SUFFIX,dap.pat-issuer.cloudflare.com
+DOMAIN-SUFFIX,ohttp-relay-safebrowsing-android.google.fastly-edge.com
 
 # ==========================================
 # Apple Private Relay
