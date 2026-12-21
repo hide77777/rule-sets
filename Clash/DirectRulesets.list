@@ -13,6 +13,14 @@ DOMAIN-KEYWORD,tracker
 DOMAIN-KEYWORD,torrent
 
 # ==========================================
+# ASUS
+# ==========================================
+DOMAIN-SUFFIX,asus.com
+DOMAIN-SUFFIX,asuscloud.com
+DOMAIN-SUFFIX,asuswebstorage.com
+DOMAIN-SUFFIX,asus.com.cn
+
+# ==========================================
 # SSL/TLS 証明書確認 (OCSP / CRL)
 # ==========================================
 DOMAIN-SUFFIX,amazontrust.com
