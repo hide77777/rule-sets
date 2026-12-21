@@ -1,12 +1,32 @@
+# ==========================================
+# サブスク・プロキシ関連
+# ==========================================
 DOMAIN-SUFFIX,bgp.bet
 DOMAIN-SUFFIX,nozomi.wtf
 DOMAIN-SUFFIX,adomainforsub.org
 DOMAIN-SUFFIX,哆啦a梦.xyz
 DOMAIN-SUFFIX,dy-dlam-2.xyz
 DOMAIN-SUFFIX,yyds2-doraemon.site
-DOMAIN-SUFFIX,unpkg.com
+
+# ==========================================
+# ツール・IP確認・サイト
+# ==========================================
 DOMAIN-SUFFIX,raycast.com
 DOMAIN-SUFFIX,skk.moe
 DOMAIN-SUFFIX,ip.sb
-DOMAIN-KEYWORD,apple-relay
 DOMAIN-KEYWORD,rutracker
+
+# ==========================================
+# CDN・認証・セキュリティチェック
+# ==========================================
+DOMAIN-SUFFIX,unpkg.com
+DOMAIN-SUFFIX,jsdelivr.net
+DOMAIN-SUFFIX,cdnjs.cloudflare.com
+DOMAIN-SUFFIX,challenges.cloudflare.com
+
+# ==========================================
+# Apple Private Relay
+# ==========================================
+DOMAIN-KEYWORD,apple-relay
+DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN-SUFFIX,mask-h2.icloud.com
