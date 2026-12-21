@@ -9,15 +9,22 @@ DOMAIN-SUFFIX,dy-dlam-2.xyz
 DOMAIN-SUFFIX,yyds2-doraemon.site
 
 # ==========================================
-# ツール・IP確認・サイト
+# ツール・開発・ライセンス関連
 # ==========================================
 DOMAIN-SUFFIX,raycast.com
-DOMAIN-SUFFIX,skk.moe
-DOMAIN-SUFFIX,ip.sb
 DOMAIN-KEYWORD,rutracker
 
 # ==========================================
-# CDN・認証・セキュリティチェック
+# IP確認・接続テスト
+# ==========================================
+DOMAIN-SUFFIX,skk.moe
+DOMAIN-SUFFIX,ip.sb
+DOMAIN-SUFFIX,ipify.org
+DOMAIN-SUFFIX,ipinfo.io
+DOMAIN-SUFFIX,ipapi.co
+
+# ==========================================
+# CDN・フォント・認証・静的アセット
 # ==========================================
 DOMAIN-SUFFIX,unpkg.com
 DOMAIN-SUFFIX,jsdelivr.net
