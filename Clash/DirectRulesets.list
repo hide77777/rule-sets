@@ -53,6 +53,42 @@ DOMAIN-SUFFIX,userstyles.world
 DOMAIN-SUFFIX,ikmultimedia.com
 
 # ==========================================
+# STUN / ネットワーク計測
+# ==========================================
+DOMAIN-SUFFIX,stun.cloudflare.com
+DOMAIN-SUFFIX,a.nel.cloudflare.com
+
+# ==========================================
+# 280blocker (日本向け広告ブロック更新)
+# ==========================================
+DOMAIN-SUFFIX,280blocker.net
+DOMAIN-SUFFIX,tobila.com
+
+# ==========================================
+# ショップ・CDN・ウィジェット・同意管理
+# ==========================================
+DOMAIN-SUFFIX,shopify.com
+DOMAIN-SUFFIX,shopifycdn.com
+DOMAIN-SUFFIX,shopifysvc.com
+DOMAIN-SUFFIX,myshopify.com
+DOMAIN-SUFFIX,shop.app
+DOMAIN-SUFFIX,klaviyo.com
+DOMAIN-SUFFIX,klaviyomail.com
+DOMAIN-SUFFIX,cache-essential-apps.cc
+DOMAIN-SUFFIX,langshop.app
+DOMAIN-SUFFIX,easyapps.cloud
+DOMAIN-SUFFIX,bogos.io
+DOMAIN-SUFFIX,usercentrics.eu
+DOMAIN-SUFFIX,sascdn.com
+DOMAIN-SUFFIX,flux-cdn.com
+DOMAIN-SUFFIX,lilsnack.co
+DOMAIN-SUFFIX,instatus.com
+DOMAIN-SUFFIX,iconify.design
+DOMAIN-SUFFIX,ctfassets.net
+DOMAIN-SUFFIX,awswaf.com
+DOMAIN-SUFFIX,vodglcdn.com
+
+# ==========================================
 # LAN / ローカル・時刻同期 (NTP)
 # ==========================================
 DOMAIN-SUFFIX,local
