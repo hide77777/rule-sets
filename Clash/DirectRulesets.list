@@ -51,12 +51,12 @@ DOMAIN-SUFFIX,twelvedata.com
 DOMAIN-SUFFIX,openexchangerates.org
 DOMAIN-SUFFIX,userstyles.world
 DOMAIN-SUFFIX,ikmultimedia.com
+DOMAIN-SUFFIX,deepl.com
 
 # ==========================================
 # STUN / ネットワーク計測
 # ==========================================
-DOMAIN-SUFFIX,stun.cloudflare.com
-DOMAIN-SUFFIX,a.nel.cloudflare.com
+DOMAIN-SUFFIX,cloudflare.com
 
 # ==========================================
 # 280blocker (日本向け広告ブロック更新)
