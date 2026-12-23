@@ -66,7 +66,7 @@ DOMAIN-SUFFIX,jsdelivr.net
 # ==========================================
 # STUN / ネットワーク計測
 # ==========================================
-DOMAIN-SUFFIX,cloudflare.com
+#DOMAIN-SUFFIX,cloudflare.com
 
 # ==========================================
 # 280blocker (日本向け広告ブロック更新)
