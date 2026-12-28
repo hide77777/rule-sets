@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         JP Game Wiki Ad Blocker
 // @namespace    https://github.com/hide77777/rule-sets
-// @version      1.0.0
+// @version      1.0.1
 // @description  Hide ads, empty ad wrappers, sticky footer overlays, and side takeover ads on major Japanese game wikis
 // @author       Gemini
 // @match        *://*.game8.jp/*
@@ -27,8 +27,6 @@ const css = `
   .a-ad,
   .ad-wrapper,
   .c-ad,
-  [class*="side-ad"],
-  [class*="sideAd"],
   [id*="div-gpt-ad"],
   [id*="google_ads_iframe"],
   iframe[src*="googlesyndication"],
@@ -37,8 +35,7 @@ const css = `
     display: none !important;
   }
 
-  /* 2. Common: Sticky footer / overlay / anchor ads */
-  div:has(> #gCloseButton),
+  /* 2. Common: Sticky footer / overlay / anchor ads (safe selectors) */
   #gCloseButton,
   .p-floatingBanner,
   .l-footerAd,
@@ -51,20 +48,6 @@ const css = `
   .gdb-overlay,
   .kamigame-ad,
   .kg-overlay-ad,
-  [id*="overlay-ad"],
-  [id*="footer-ad"],
-  [id*="anchor-ad"],
-  [class*="overlay-ad"],
-  [class*="overlayAd"],
-  [class*="footer-ad"],
-  [class*="footerAd"],
-  [class*="anchor-ad"],
-  [class*="anchorAd"],
-  [class*="sticky-ad"],
-  [class*="stickyAd"],
-  [class*="fixed-ad"],
-  [class*="wipe-ad"],
-  [class*="wipeAd"],
   div[style*="position: fixed"][style*="bottom: 0"]:has(ins.adsbygoogle),
   div[style*="position: fixed"][style*="bottom: 0"]:has([id*="div-gpt-ad"]),
   div[style*="position: fixed"][style*="bottom: 0"]:has(iframe[src*="google"]) {
